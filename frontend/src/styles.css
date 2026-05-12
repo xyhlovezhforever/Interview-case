@@ -1,0 +1,399 @@
+/* ─── 全局 ────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+               'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── 侧边栏 Logo ─────────────────────────── */
+.sider-logo {
+  height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  cursor: default;
+  user-select: none;
+}
+.sider-logo-icon {
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.sider-logo-text {
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.3;
+  letter-spacing: 0.3px;
+}
+.sider-logo-sub {
+  color: rgba(255,255,255,0.6);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+/* ─── 侧边栏菜单微调 ─────────────────────── */
+.ant-menu-inline .ant-menu-item {
+  border-radius: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+}
+.ant-menu-inline .ant-menu-item-selected {
+  background: #eef2ff !important;
+  border-right: 3px solid #4f46e5;
+}
+
+/* ─── 顶部 Header ───────────────────────── */
+.app-header {
+  background: #fff;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #f0f0f0;
+  height: 56px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.app-header-breadcrumb {
+  font-size: 14px;
+  color: #374151;
+  font-weight: 500;
+}
+.app-header-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+.app-header-user:hover { background: #f5f3ff; }
+
+/* ─── 首页 Hero ────────────────────────── */
+.home-hero {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 60%, #a855f7 100%);
+  padding: 48px 40px 40px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.home-hero::after {
+  content: '';
+  position: absolute;
+  right: -60px;
+  top: -60px;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+  pointer-events: none;
+}
+.home-hero h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+}
+.home-hero p {
+  margin: 0;
+  color: rgba(255,255,255,0.8);
+  font-size: 14px;
+}
+
+/* ─── 场景卡片 ──────────────────────────── */
+.scene-card {
+  border-radius: 12px !important;
+  border: 1px solid #e5e7eb !important;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease !important;
+  overflow: hidden;
+  cursor: pointer;
+}
+.scene-card:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 12px 32px rgba(79, 70, 229, 0.12) !important;
+  border-color: #a5b4fc !important;
+}
+.scene-card.disabled {
+  cursor: not-allowed !important;
+  opacity: 0.5 !important;
+}
+.scene-card.disabled:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+.scene-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex-shrink: 0;
+}
+.scene-card-title { font-size: 15px; font-weight: 600; color: #111827; }
+.scene-card-tagline { color: #6b7280; font-size: 12px; margin-top: 2px; }
+.scene-card-highlights {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.scene-card-highlights li {
+  font-size: 12px;
+  color: #4b5563;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.scene-card-highlights li::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.4;
+  flex-shrink: 0;
+}
+
+/* ─── SceneShell ────────────────────────── */
+.scene-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.scene-shell-header {
+  padding: 20px 24px 0;
+  background: #fff;
+  border-bottom: 1px solid #f0f0f0;
+}
+.scene-shell-header h1 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.scene-shell-body {
+  flex: 1;
+  overflow: auto;
+}
+.scene-tab-demo { padding: 24px; }
+
+/* ─── 原理讲解 markdown ───────────────────── */
+.scene-doc {
+  padding: 28px 32px;
+  max-width: 900px;
+  margin: 0 auto;
+  line-height: 1.8;
+  color: #1f2937;
+  font-size: 14px;
+}
+.scene-doc h1 { font-size: 22px; font-weight: 700; margin: 0 0 24px; padding-bottom: 12px; border-bottom: 2px solid #eef2ff; color: #111827; }
+.scene-doc h2 { font-size: 17px; font-weight: 700; margin: 2em 0 0.8em; padding-left: 10px; border-left: 3px solid #4f46e5; color: #1e293b; }
+.scene-doc h3 { font-size: 15px; font-weight: 600; margin: 1.6em 0 0.6em; color: #374151; }
+.scene-doc p { margin: 0 0 1em; }
+.scene-doc ul, .scene-doc ol { padding-left: 24px; margin: 0 0 1em; }
+.scene-doc li { margin-bottom: 4px; }
+
+.scene-doc code:not(pre code) {
+  background: #f0f4ff;
+  color: #4338ca;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 0.88em;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  border: 1px solid #e0e7ff;
+}
+.scene-doc pre {
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+/* SyntaxHighlighter 容器 */
+.scene-doc pre > div {
+  border-radius: 8px !important;
+  font-size: 13px !important;
+}
+
+.scene-doc blockquote {
+  border-left: 4px solid #4f46e5;
+  background: #f0f4ff;
+  margin: 1.2em 0;
+  padding: 10px 16px;
+  color: #3730a3;
+  border-radius: 0 6px 6px 0;
+}
+.scene-doc blockquote p { margin: 0; }
+
+.scene-doc table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1em 0;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px #e5e7eb;
+}
+.scene-doc th {
+  background: #f9fafb;
+  font-weight: 600;
+  font-size: 13px;
+  color: #374151;
+}
+.scene-doc th, .scene-doc td {
+  border: none;
+  border-bottom: 1px solid #f0f0f0;
+  padding: 9px 14px;
+  text-align: left;
+}
+.scene-doc tr:last-child td { border-bottom: none; }
+.scene-doc tr:hover td { background: #fafafa; }
+
+/* ─── SceneShell Tabs: 让内容区充满父容器,内部自己滚动 ─── */
+.scene-shell-tabs {
+  padding: 0 24px;
+}
+.scene-shell-tabs > .ant-tabs-nav {
+  flex-shrink: 0;
+  margin-bottom: 0;
+}
+.scene-shell-tabs > .ant-tabs-content-holder {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+  margin: 0 -24px;
+  border-top: 1px solid #f0f0f0;
+}
+.scene-shell-tabs .ant-tabs-content {
+  height: 100%;
+}
+.scene-shell-tabs .ant-tabs-tabpane {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ─── 紧凑模式 (侧栏用) ──────────────────────── */
+.scene-doc-compact {
+  padding: 16px 14px;
+  max-width: none;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.scene-doc-compact h1 { font-size: 15px; margin: 0 0 12px; padding-bottom: 6px; }
+.scene-doc-compact h2 { font-size: 13.5px; margin: 1.2em 0 0.4em; padding-left: 7px; border-left-width: 2px; }
+.scene-doc-compact h3 { font-size: 12.5px; margin: 1em 0 0.4em; font-weight: 600; }
+.scene-doc-compact p { margin: 0 0 0.6em; }
+.scene-doc-compact ul, .scene-doc-compact ol { padding-left: 18px; margin: 0 0 0.6em; }
+.scene-doc-compact li { margin-bottom: 2px; }
+.scene-doc-compact code:not(pre code) {
+  font-size: 0.85em;
+  padding: 1px 4px;
+}
+.scene-doc-compact table {
+  font-size: 11.5px;
+  margin: 0.6em 0;
+}
+.scene-doc-compact th, .scene-doc-compact td {
+  padding: 5px 8px;
+}
+.scene-doc-compact blockquote {
+  margin: 0.6em 0;
+  padding: 6px 10px;
+  font-size: 12px;
+}
+.scene-doc-compact pre {
+  margin: 0.5em 0;
+}
+.scene-doc-compact pre > div {
+  font-size: 11px !important;
+}
+
+/* ─── 登录页 ─────────────────────────────── */
+.login-wrap {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: relative;
+  overflow: hidden;
+}
+.login-wrap::before,
+.login-wrap::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  pointer-events: none;
+}
+.login-wrap::before { width: 400px; height: 400px; top: -100px; left: -100px; }
+.login-wrap::after  { width: 300px; height: 300px; bottom: -80px; right: -80px; }
+
+.login-card {
+  width: 420px;
+  border-radius: 16px !important;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.2) !important;
+  border: none !important;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+.login-card .ant-card-head {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  border-bottom: none;
+}
+.login-card .ant-card-head-title {
+  color: #fff !important;
+  font-weight: 700;
+  font-size: 16px;
+  text-align: center;
+  padding: 18px 0;
+}
+.login-quick-btn {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.login-quick-btn .ant-btn {
+  border-radius: 20px !important;
+  font-size: 12px;
+  height: 28px;
+  padding: 0 14px;
+}
+
+/* ─── Content 背景 ──────────────────────── */
+.app-content {
+  overflow: hidden;     /* 自己不滚,把滚动权交给子组件(SceneShell / Home 各自处理) */
+  background: #f7f8fc;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ─── 滚动条美化 (Webkit) ────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
