@@ -16,6 +16,24 @@ import { useAuthStore } from '@/store/auth';
 // 懒加载（新场景，agent 写完即生效）
 const RatelimitPage = lazy(() => import('@/pages/ratelimit'));
 const UploadPage = lazy(() => import('@/pages/upload'));
+const CollabPage = lazy(() => import('@/pages/collab'));
+const WatermarkPage = lazy(() => import('@/pages/watermark'));
+const WebRTCPage = lazy(() => import('@/pages/webrtc'));
+const ImageEditorPage = lazy(() => import('@/pages/image-editor'));
+const SearchPage = lazy(() => import('@/pages/search'));
+const VirtualListPage = lazy(() => import('@/pages/virtuallist'));
+const TaskQueuePage = lazy(() => import('@/pages/taskqueue'));
+const OptimisticPage = lazy(() => import('@/pages/optimistic'));
+const InfiniteScrollPage = lazy(() => import('@/pages/infinitescroll'));
+const ShortLinkPage = lazy(() => import('@/pages/shortlink'));
+const IdempotentPage = lazy(() => import('@/pages/idempotent'));
+const CartPage = lazy(() => import('@/pages/cart'));
+const DynMenuPage = lazy(() => import('@/pages/dynmenu'));
+const DataIOPage = lazy(() => import('@/pages/dataio'));
+const UVCountPage = lazy(() => import('@/pages/uvcount'));
+const DistLockPage = lazy(() => import('@/pages/distlock'));
+const MQPage = lazy(() => import('@/pages/mq'));
+const PwdSecurityPage = lazy(() => import('@/pages/pwdsecurity'));
 
 const Loading = () => (
   <div style={{ padding: 60, textAlign: 'center' }}>
@@ -72,6 +90,150 @@ export const router = createBrowserRouter([
       },
       { path: 'cache', element: <CachePage /> },
       { path: 'notification', element: <NotificationPage /> },
+      {
+        path: 'collab',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <CollabPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'watermark',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <WatermarkPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'webrtc',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <WebRTCPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'image-editor',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <ImageEditorPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'search',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <SearchPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'virtuallist',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <VirtualListPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'taskqueue',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <TaskQueuePage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'optimistic',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <OptimisticPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'infinitescroll',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <InfiniteScrollPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'shortlink',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <ShortLinkPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'idempotent',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <IdempotentPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'cart',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <CartPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'dynmenu',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <DynMenuPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'dataio',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <DataIOPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'uvcount',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <UVCountPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'distlock',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <DistLockPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'mq',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <MQPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'pwdsecurity',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <PwdSecurityPage />
+          </Suspense>
+        ),
+      },
       { path: '*', element: <Navigate to="/" replace /> },
     ],
   },
