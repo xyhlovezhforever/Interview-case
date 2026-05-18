@@ -10,8 +10,8 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
-      '/api': { target: 'http://localhost:9002', changeOrigin: true },
-      '/ws': { target: 'ws://localhost:9002', ws: true, changeOrigin: true },
+      '/api': { target: 'http://localhost:10002', changeOrigin: true },
+      '/ws': { target: 'ws://localhost:10002', ws: true, changeOrigin: true },
     },
   },
   assetsInclude: ['**/*.md'],

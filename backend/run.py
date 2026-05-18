@@ -2,10 +2,10 @@
 启动入口。
 
 用法:
-    python run.py [--port 9002] [--host 127.0.0.1] [--reload]
+    python run.py [--port 10002] [--host 127.0.0.1] [--reload]
 
 等价于:
-    uvicorn app.main:app --port 9002
+    uvicorn app.main:app --port 10002
 
 跨平台均可。
 """
@@ -16,7 +16,7 @@ import uvicorn
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--port", type=int, default=9002)
+    parser.add_argument("--port", type=int, default=10002)
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--reload", action="store_true")
     parser.add_argument("--log-level", default="info")

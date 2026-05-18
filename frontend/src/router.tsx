@@ -34,6 +34,12 @@ const UVCountPage = lazy(() => import('@/pages/uvcount'));
 const DistLockPage = lazy(() => import('@/pages/distlock'));
 const MQPage = lazy(() => import('@/pages/mq'));
 const PwdSecurityPage = lazy(() => import('@/pages/pwdsecurity'));
+const GeoPage = lazy(() => import('@/pages/geo'));
+const SkeletonPage = lazy(() => import('@/pages/skeleton'));
+const DiffViewPage = lazy(() => import('@/pages/diffview'));
+const LeafletMapPage = lazy(() => import('@/pages/leafletmap'));
+const ThreeGeoPage = lazy(() => import('@/pages/threegeo'));
+const ParticleSysPage = lazy(() => import('@/pages/particlesys'));
 
 const Loading = () => (
   <div style={{ padding: 60, textAlign: 'center' }}>
@@ -231,6 +237,54 @@ export const router = createBrowserRouter([
         element: (
           <Suspense fallback={<Loading />}>
             <PwdSecurityPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'geo',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <GeoPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'skeleton',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <SkeletonPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'diffview',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <DiffViewPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'leafletmap',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <LeafletMapPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'threegeo',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <ThreeGeoPage />
+          </Suspense>
+        ),
+      },
+      {
+        path: 'particlesys',
+        element: (
+          <Suspense fallback={<Loading />}>
+            <ParticleSysPage />
           </Suspense>
         ),
       },

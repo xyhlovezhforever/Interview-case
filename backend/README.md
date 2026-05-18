@@ -6,17 +6,17 @@ FastAPI + SQLite + fakeredis,零外部依赖即可启动。
 
 ```bash
 uv sync                                       # 创建 .venv + 装依赖
-uv run python run.py --port 9002              # 启动
+uv run python run.py --port 10002              # 启动
 # 或
-uv run uvicorn app.main:app --reload --port 9002
+uv run uvicorn app.main:app --reload --port 10002
 ```
 
 详细说明见根目录 [`运行指南.md`](../运行指南.md)。
 
 访问:
 
-- API 文档: <http://localhost:9002/docs>
-- 健康检查: <http://localhost:9002/api/health>
+- API 文档: <http://localhost:10002/docs>
+- 健康检查: <http://localhost:10002/api/health>
 
 ## 演示账号
 

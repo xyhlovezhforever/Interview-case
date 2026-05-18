@@ -2,8 +2,8 @@
 FastAPI 主入口。
 
 启动:
-    python run.py --port 9002        # 推荐 (Windows 上避开 Proactor loop 兼容性问题)
-    uvicorn app.main:app --port 9002 # 跨平台均可,Linux/macOS 推荐
+    python run.py --port 10002        # 推荐 (Windows 上避开 Proactor loop 兼容性问题)
+    uvicorn app.main:app --port 10002 # 跨平台均可,Linux/macOS 推荐
 """
 from contextlib import asynccontextmanager
 
@@ -39,6 +39,10 @@ from app.uvcount.router import router as uvcount_router
 from app.distlock.router import router as distlock_router
 from app.mq.router import router as mq_router
 from app.pwdsecurity.router import router as pwdsecurity_router
+from app.geo.router import router as geo_router
+from app.skeleton.router import router as skeleton_router
+from app.diffview.router import router as diffview_router
+from app.leafletmap.router import router as leafletmap_router
 
 
 @asynccontextmanager
@@ -88,6 +92,10 @@ app.include_router(uvcount_router)
 app.include_router(distlock_router)
 app.include_router(mq_router)
 app.include_router(pwdsecurity_router)
+app.include_router(geo_router)
+app.include_router(skeleton_router)
+app.include_router(diffview_router)
+app.include_router(leafletmap_router)
 
 
 @app.get("/api/health")

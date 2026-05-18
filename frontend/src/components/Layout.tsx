@@ -31,6 +31,12 @@ import {
   LockFilled,
   FunnelPlotOutlined,
   KeyOutlined,
+  CompassOutlined,
+  BlockOutlined,
+  DiffOutlined,
+  GlobalOutlined,
+  BoxPlotOutlined,
+  StarOutlined,
 } from '@ant-design/icons';
 import { Outlet, useLocation, useNavigate, Navigate } from 'react-router-dom';
 import { useAuthStore } from '@/store/auth';
@@ -75,6 +81,12 @@ const MENU: MenuConfig[] = [
   { key: '/distlock', label: '分布式锁', icon: <LockFilled /> },
   { key: '/mq', label: '消息队列削峰', icon: <FunnelPlotOutlined /> },
   { key: '/pwdsecurity', label: '密码安全防护', icon: <KeyOutlined /> },
+  { key: '/geo', label: '地理位置（附近）', icon: <CompassOutlined /> },
+  { key: '/skeleton', label: '骨架屏+懒加载', icon: <BlockOutlined /> },
+  { key: '/diffview', label: 'Diff 对比查看器', icon: <DiffOutlined /> },
+  { key: '/leafletmap', label: 'Leaflet 地图', icon: <GlobalOutlined /> },
+  { key: '/threegeo', label: 'Three.js 几何体', icon: <BoxPlotOutlined /> },
+  { key: '/particlesys', label: 'Three.js 粒子系统', icon: <StarOutlined /> },
 ];
 
 const ROUTE_LABELS: Record<string, string> = {
@@ -106,6 +118,12 @@ const ROUTE_LABELS: Record<string, string> = {
   '/distlock': '分布式锁',
   '/mq': '消息队列削峰',
   '/pwdsecurity': '密码安全防护',
+  '/geo': '地理位置（附近）',
+  '/skeleton': '骨架屏+懒加载',
+  '/diffview': 'Diff 对比查看器',
+  '/leafletmap': 'Leaflet 地图',
+  '/threegeo': 'Three.js 几何体',
+  '/particlesys': 'Three.js 粒子系统',
 };
 
 export default function AppLayout() {

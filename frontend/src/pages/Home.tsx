@@ -28,6 +28,12 @@ import {
   LockFilled,
   FunnelPlotOutlined,
   KeyOutlined,
+  CompassOutlined,
+  BlockOutlined,
+  DiffOutlined,
+  GlobalOutlined,
+  BoxPlotOutlined,
+  StarOutlined,
   ArrowRightOutlined,
 } from '@ant-design/icons';
 import { useAuthStore } from '@/store/auth';
@@ -293,6 +299,60 @@ const SCENES: Scene[] = [
     tagline: '强度检测 · 防暴力破解 · TOTP 二次验证',
     highlights: ['香农熵评分 + 常见密码库', 'Redis 失败计数 + 账号锁定', 'TOTP RFC 6238 实现'],
   },
+  {
+    path: '/geo',
+    title: '地理位置（附近的人）',
+    icon: <CompassOutlined />,
+    color: '#0891b2',
+    bg: '#ecfeff',
+    tagline: 'Redis GEO · GeoHash · 范围查询',
+    highlights: ['GEOADD/GEORADIUS 命令演示', 'GeoHash 52-bit 精度编码', 'Haversine 球面距离公式'],
+  },
+  {
+    path: '/skeleton',
+    title: '骨架屏 + 图片懒加载',
+    icon: <BlockOutlined />,
+    color: '#7c3aed',
+    bg: '#f5f3ff',
+    tagline: 'Skeleton Screen · IntersectionObserver · CLS=0',
+    highlights: ['骨架屏 vs 加载圈体验对比', 'IntersectionObserver 懒加载', 'padding-bottom 宽高比防 CLS'],
+  },
+  {
+    path: '/diffview',
+    title: 'Diff 对比查看器',
+    icon: <DiffOutlined />,
+    color: '#dc2626',
+    bg: '#fff1f2',
+    tagline: 'LCS 算法 · Unified · Side-by-Side',
+    highlights: ['LCS DP 行级 diff 算法', 'Unified / Side-by-Side 视图', '上下文折叠，3行 context'],
+  },
+  {
+    path: '/leafletmap',
+    title: 'Leaflet 地图可视化',
+    icon: <GlobalOutlined />,
+    color: '#059669',
+    bg: '#f0fdf4',
+    tagline: '标记 · 热力图 · 轨迹 · POI 聚合',
+    highlights: ['divIcon 自定义 HTML 标记', '轨迹按速度分段着色', 'POI 网格聚合 + 弹窗'],
+  },
+  {
+    path: '/threegeo',
+    title: 'Three.js 几何体材质',
+    icon: <BoxPlotOutlined />,
+    color: '#4f46e5',
+    bg: '#f5f3ff',
+    tagline: 'PBR 材质 · 灯光系统 · 轨道控制',
+    highlights: ['6 种几何体实时切换', 'roughness/metalness PBR 参数', 'OrbitControls 交互旋转'],
+  },
+  {
+    path: '/particlesys',
+    title: 'Three.js 粒子系统',
+    icon: <StarOutlined />,
+    color: '#0891b2',
+    bg: '#ecfeff',
+    tagline: 'GLSL 着色器 · 8 万粒子 · 鼠标排斥',
+    highlights: ['GLSL 顶点着色器驱动波动', 'AdditiveBlending 发光效果', '鼠标世界坐标排斥粒子'],
+  },
 ];
 
 export default function Home() {
@@ -305,7 +365,7 @@ export default function Home() {
       <div className="home-hero">
         <h1>你好，{user?.display_name || user?.username} 👋</h1>
         <p>
-          本 Demo 涵盖 <b style={{ color: '#fff' }}>27 个</b> 面试常见复杂场景，每个场景均有
+          本 Demo 涵盖 <b style={{ color: '#fff' }}>33 个</b> 面试常见复杂场景，每个场景均有
           可交互 Demo + 原理讲解 + 错误案例 + 性能基准 + 面试追问。
         </p>
         <div style={{ marginTop: 16, display: 'flex', gap: 8, flexWrap: 'wrap' }}>
